@@ -13,10 +13,11 @@
 
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
+        Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;,
+        Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$JsonResponse;,
         Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$PlayInfoCallback;,
         Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;,
-        Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$InfoThreadFactory;,
-        Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$JsonResponse;
+        Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$InfoThreadFactory;
     }
 .end annotation
 
@@ -42,6 +43,12 @@
 .field public static final KEY_SEASON_TYPE:Ljava/lang/String; = "season_type"
 
 .field public static final KEY_TRACK_PATH:Ljava/lang/String; = "track_path"
+
+.field private static final SPONSOR_API_BASE:Ljava/lang/String; = "https://bsb.prts.cc/api"
+
+.field private static final SPONSOR_API_CATEGORIES:Ljava/lang/String; = "category=sponsor&category=intro&category=outro"
+
+.field private static final SPONSOR_API_FALLBACK_BASE:Ljava/lang/String; = "https://bsb.mugendaimewtype.com/api"
 
 
 # instance fields
@@ -178,22 +185,22 @@
     .locals 1
 
     .prologue
-    .line 551
+    .line 702
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 468
+    .line 619
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->playInfoLoaded:Z
 
-    .line 552
+    .line 703
     new-instance v0, Lcom/bilibili/tv/player/basic/context/BaseExtraParams;
 
     invoke-direct {v0}, Lcom/bilibili/tv/player/basic/context/BaseExtraParams;-><init>()V
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExtraParams:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
-    .line 553
+    .line 704
     return-void
 .end method
 
@@ -205,69 +212,69 @@
 
     const/4 v2, 0x0
 
-    .line 653
+    .line 804
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 468
+    .line 619
     iput-boolean v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->playInfoLoaded:Z
 
-    .line 654
+    .line 805
     new-instance v0, Lcom/bilibili/tv/player/basic/context/BaseExtraParams;
 
     invoke-direct {v0}, Lcom/bilibili/tv/player/basic/context/BaseExtraParams;-><init>()V
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExtraParams:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
-    .line 655
+    .line 806
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mFrom:Ljava/lang/String;
 
-    .line 656
+    .line 807
     invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
 
-    .line 657
+    .line 808
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mVid:Ljava/lang/String;
 
-    .line 658
+    .line 809
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mLink:Ljava/lang/String;
 
-    .line 659
+    .line 810
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRawVid:Ljava/lang/String;
 
-    .line 660
+    .line 811
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPageIndex:Ljava/lang/String;
 
-    .line 661
+    .line 812
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPageTitle:Ljava/lang/String;
 
-    .line 662
+    .line 813
     invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
 
     move-result v0
@@ -279,35 +286,35 @@
     :goto_3f
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mHasAlias:Z
 
-    .line 663
+    .line 814
     invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
 
     move-result v0
 
     iput v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mSpid:I
 
-    .line 664
+    .line 815
     invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAvid:J
 
-    .line 665
+    .line 816
     invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
 
     move-result v0
 
     iput v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPage:I
 
-    .line 666
+    .line 817
     invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
 
     move-result v0
 
     iput v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mTid:I
 
-    .line 667
+    .line 818
     invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
 
     move-result v0
@@ -319,28 +326,28 @@
     :goto_60
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRequestFromDownloader:Z
 
-    .line 668
+    .line 819
     invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEpisodeId:J
 
-    .line 669
+    .line 820
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mSeasonId:Ljava/lang/String;
 
-    .line 670
+    .line 821
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEpCover:Ljava/lang/String;
 
-    .line 671
+    .line 822
     invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
 
     move-result v0
@@ -352,42 +359,42 @@
     :goto_7b
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mResolveBiliCdnPlay:Z
 
-    .line 672
+    .line 823
     invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
 
     move-result v0
 
     iput v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExpectedQuality:I
 
-    .line 673
+    .line 824
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExpectedTypeTag:Ljava/lang/String;
 
-    .line 674
+    .line 825
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mUserAgent:Ljava/lang/String;
 
-    .line 675
+    .line 826
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mWeb:Ljava/lang/String;
 
-    .line 676
+    .line 827
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCodecMode:Ljava/lang/String;
 
-    .line 677
+    .line 828
     const-class v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
     invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
@@ -402,7 +409,7 @@
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExtraParams:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
-    .line 678
+    .line 829
     invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
 
     move-result v0
@@ -414,7 +421,7 @@
     :goto_b0
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEnablePlayUrlHttps:Z
 
-    .line 679
+    .line 830
     const-class v0, Lcom/bilibili/tv/player/basic/context/AdParams;
 
     invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
@@ -429,28 +436,28 @@
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAdParams:Lcom/bilibili/tv/player/basic/context/AdParams;
 
-    .line 680
+    .line 831
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mType:Ljava/lang/String;
 
-    .line 682
+    .line 833
     invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
 
     move-result v0
 
     iput v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mProgress:I
 
-    .line 683
+    .line 834
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBvid:Ljava/lang/String;
 
-    .line 684
+    .line 835
     invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
 
     move-result v0
@@ -462,63 +469,63 @@
     :goto_d9
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mNoHistoryPlay:Z
 
-    .line 685
+    .line 836
     invoke-virtual {p1}, Landroid/os/Parcel;->readInt()I
 
     move-result v0
 
     iput v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mDuration:I
 
-    .line 687
+    .line 838
     invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mMid:J
 
-    .line 689
+    .line 840
     invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
 
     move-result-wide v4
 
     iput-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPubDate:J
 
-    .line 690
+    .line 841
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAuthor:Ljava/lang/String;
 
-    .line 691
+    .line 842
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPlays:Ljava/lang/String;
 
-    .line 692
+    .line 843
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mDanmakus:Ljava/lang/String;
 
-    .line 693
+    .line 844
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBadgeText:Ljava/lang/String;
 
-    .line 694
+    .line 845
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBadgeBgColor:Ljava/lang/String;
 
-    .line 695
+    .line 846
     invoke-virtual {p1}, Landroid/os/Parcel;->readByte()B
 
     move-result v0
@@ -528,26 +535,26 @@
     :goto_111
     iput-boolean v1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mHideUpIcon:Z
 
-    .line 696
+    .line 847
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mListKey:Ljava/lang/String;
 
-    .line 698
+    .line 849
     invoke-virtual {p1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 699
+    .line 850
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
     if-nez v1, :cond_12a
 
-    .line 701
+    .line 852
     :try_start_123
     new-instance v1, Lorg/json/JSONArray;
 
@@ -557,7 +564,7 @@
     :try_end_12a
     .catch Lorg/json/JSONException; {:try_start_123 .. :try_end_12a} :catch_13b
 
-    .line 706
+    .line 857
     :cond_12a
     :goto_12a
     return-void
@@ -565,44 +572,44 @@
     :cond_12b
     move v0, v2
 
-    .line 662
+    .line 813
     goto/16 :goto_3f
 
     :cond_12e
     move v0, v2
 
-    .line 667
+    .line 818
     goto/16 :goto_60
 
     :cond_131
     move v0, v2
 
-    .line 671
+    .line 822
     goto/16 :goto_7b
 
     :cond_134
     move v0, v2
 
-    .line 678
+    .line 829
     goto/16 :goto_b0
 
     :cond_137
     move v0, v2
 
-    .line 684
+    .line 835
     goto :goto_d9
 
     :cond_139
     move v1, v2
 
-    .line 695
+    .line 846
     goto :goto_111
 
-    .line 702
+    .line 853
     :catch_13b
     move-exception v0
 
-    .line 703
+    .line 854
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->view_points:Lorg/json/JSONArray;
@@ -614,56 +621,517 @@
     .locals 2
 
     .prologue
-    .line 555
+    .line 706
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 468
+    .line 619
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->playInfoLoaded:Z
 
-    .line 556
+    .line 707
     new-instance v0, Lcom/bilibili/tv/player/basic/context/BaseExtraParams;
 
     invoke-direct {v0}, Lcom/bilibili/tv/player/basic/context/BaseExtraParams;-><init>()V
 
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExtraParams:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
-    .line 557
+    .line 708
     iput-object p1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mFrom:Ljava/lang/String;
 
-    .line 558
+    .line 709
     iput-wide p2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
 
-    .line 559
+    .line 710
     iput-object p4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mVid:Ljava/lang/String;
 
-    .line 560
+    .line 711
     iput-object p6, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mLink:Ljava/lang/String;
 
-    .line 561
+    .line 712
     iput-object p5, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRawVid:Ljava/lang/String;
 
-    .line 562
+    .line 713
     iput-boolean p7, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mHasAlias:Z
 
-    .line 563
+    .line 714
     iput-wide p8, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAvid:J
 
-    .line 564
+    .line 715
     iput p10, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPage:I
 
-    .line 565
+    .line 716
     iput-object p11, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPageTitle:Ljava/lang/String;
 
-    .line 566
+    .line 717
     iput p12, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mTid:I
 
-    .line 567
+    .line 718
     iput-object p13, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mType:Ljava/lang/String;
 
-    .line 568
+    .line 719
     return-void
+.end method
+
+.method static synthetic access$100(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+
+    .prologue
+    .line 31
+    invoke-direct {p0, p1}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sha256Prefix(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$200(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;Ljava/lang/String;Ljava/lang/String;)Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+    .locals 1
+
+    .prologue
+    .line 31
+    invoke-direct {p0, p1, p2}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->requestSponsorVideos(Ljava/lang/String;Ljava/lang/String;)Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private appendSponsorSegments(Lorg/json/JSONArray;Lorg/json/JSONArray;)V
+    .locals 16
+
+    .prologue
+    .line 414
+    if-eqz p1, :cond_8
+
+    invoke-virtual/range {p1 .. p1}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-nez v2, :cond_9
+
+    .line 478
+    :cond_8
+    return-void
+
+    .line 417
+    :cond_9
+    move-object/from16 v0, p0
+
+    iget-object v6, v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBvid:Ljava/lang/String;
+
+    .line 418
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_f
+    invoke-virtual/range {p1 .. p1}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-ge v3, v2, :cond_8
+
+    .line 419
+    move-object/from16 v0, p1
+
+    invoke-virtual {v0, v3}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    .line 420
+    if-eqz v2, :cond_29
+
+    const-string v4, "videoID"
+
+    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_2d
+
+    .line 418
+    :cond_29
+    add-int/lit8 v2, v3, 0x1
+
+    move v3, v2
+
+    goto :goto_f
+
+    .line 423
+    :cond_2d
+    const-string v4, "segments"
+
+    invoke-virtual {v2, v4}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v7
+
+    .line 424
+    if-eqz v7, :cond_29
+
+    .line 428
+    new-instance v8, Ljava/util/LinkedHashMap;
+
+    invoke-direct {v8}, Ljava/util/LinkedHashMap;-><init>()V
+
+    .line 429
+    const/4 v2, 0x0
+
+    move v4, v2
+
+    :goto_3c
+    invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
+
+    move-result v2
+
+    if-ge v4, v2, :cond_fb
+
+    .line 430
+    invoke-virtual {v7, v4}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v9
+
+    .line 431
+    if-nez v9, :cond_4c
+
+    .line 429
+    :cond_48
+    :goto_48
+    add-int/lit8 v2, v4, 0x1
+
+    move v4, v2
+
+    goto :goto_3c
+
+    .line 434
+    :cond_4c
+    const-string v2, "actionType"
+
+    const-string v5, "skip"
+
+    invoke-virtual {v9, v2, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 436
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_62
+
+    const-string v5, "skip"
+
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_48
+
+    .line 439
+    :cond_62
+    const-string v2, "cid"
+
+    const-string v5, ""
+
+    invoke-virtual {v9, v2, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 440
+    move-object/from16 v0, p0
+
+    iget-wide v10, v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
+
+    const-wide/16 v12, 0x0
+
+    cmp-long v5, v10, v12
+
+    if-lez v5, :cond_88
+
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_88
+
+    move-object/from16 v0, p0
+
+    iget-wide v10, v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
+
+    .line 441
+    invoke-static {v10, v11}, Ljava/lang/String;->valueOf(J)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v5, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_48
+
+    .line 444
+    :cond_88
+    const-string v2, "category"
+
+    invoke-virtual {v9, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v2}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorCategoryToType(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_48
+
+    .line 447
+    const/4 v2, 0x0
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v9, v2}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v10
+
+    .line 448
+    const/4 v2, 0x1
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v9, v2}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v12
+
+    .line 449
+    const-wide/16 v14, 0x0
+
+    cmp-long v2, v10, v14
+
+    if-ltz v2, :cond_48
+
+    cmp-long v2, v12, v10
+
+    if-lez v2, :cond_48
+
+    .line 452
+    const-string v2, "UUID"
+
+    const-string v5, ""
+
+    invoke-virtual {v9, v2, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 453
+    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_f9
+
+    .line 454
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "category"
+
+    invoke-virtual {v9, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v5, ":"
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v10, v11}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v5, "-"
+
+    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v12, v13}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    move-object v5, v2
+
+    .line 456
+    :goto_e4
+    invoke-virtual {v8, v5}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lorg/json/JSONObject;
+
+    .line 457
+    if-eqz v2, :cond_f4
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v9, v2}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->isBetterSponsorSegment(Lorg/json/JSONObject;Lorg/json/JSONObject;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_48
+
+    .line 458
+    :cond_f4
+    invoke-virtual {v8, v5, v9}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto/16 :goto_48
+
+    :cond_f9
+    move-object v5, v2
+
+    .line 455
+    goto :goto_e4
+
+    .line 461
+    :cond_fb
+    invoke-virtual {v8}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_103
+    :goto_103
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_29
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lorg/json/JSONObject;
+
+    .line 462
+    const-string v5, "category"
+
+    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v5}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorCategoryToType(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    .line 463
+    if-eqz v5, :cond_103
+
+    .line 467
+    :try_start_11d
+    new-instance v7, Lorg/json/JSONObject;
+
+    invoke-direct {v7}, Lorg/json/JSONObject;-><init>()V
+
+    .line 468
+    const-string v8, "type"
+
+    invoke-virtual {v7, v8, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 469
+    const-string v5, "start"
+
+    const/4 v8, 0x0
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v2, v8}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v8
+
+    invoke-virtual {v7, v5, v8, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 470
+    const-string v5, "end"
+
+    const/4 v8, 0x1
+
+    move-object/from16 v0, p0
+
+    invoke-direct {v0, v2, v8}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v8
+
+    invoke-virtual {v7, v5, v8, v9}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
+
+    .line 471
+    const-string v2, "source"
+
+    const-string v5, "sponsorblock"
+
+    invoke-virtual {v7, v2, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    .line 472
+    move-object/from16 v0, p2
+
+    invoke-virtual {v0, v7}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+    :try_end_14b
+    .catch Lorg/json/JSONException; {:try_start_11d .. :try_end_14b} :catch_14c
+
+    goto :goto_103
+
+    .line 473
+    :catch_14c
+    move-exception v2
+
+    .line 474
+    const-string v5, "SkipInfo"
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "[SPONSOR_DEBUG] build segment failed: "
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v2}, Lorg/json/JSONException;->getMessage()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v5, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_103
 .end method
 
 .method private extractSkipInfoFromClipInfoList()Lorg/json/JSONArray;
@@ -1441,14 +1909,12 @@
     .locals 14
 
     .prologue
-    const/4 v1, 0x0
-
     const-wide/16 v12, 0x3e8
 
     .line 253
-    new-instance v2, Lorg/json/JSONArray;
+    new-instance v1, Lorg/json/JSONArray;
 
-    invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
+    invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
     .line 255
     invoke-virtual {p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->isBangumi()Z
@@ -1461,16 +1927,16 @@
     sget-object v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->INFO_POOL:Ljava/util/concurrent/ExecutorService;
 
     .line 257
-    new-instance v3, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$2;
+    new-instance v2, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$2;
 
-    invoke-direct {v3, p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$2;-><init>(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;)V
+    invoke-direct {v2, p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$2;-><init>(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;)V
 
-    invoke-interface {v0, v3}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+    invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
 
     move-result-object v0
 
     .line 272
-    :try_start_19
+    :try_start_18
     invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
 
     move-result-object v0
@@ -1481,31 +1947,33 @@
     if-eqz v0, :cond_10b
 
     .line 274
-    const-string v3, "result"
+    const-string v2, "result"
 
-    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
-
-    move-result-object v0
-
-    const-string v3, "episodes"
-
-    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v0
+
+    const-string v2, "episodes"
+
+    invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v2
 
     .line 275
-    if-eqz v0, :cond_10b
+    if-eqz v2, :cond_10b
 
     .line 276
+    const/4 v0, 0x0
+
     :goto_2f
-    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result v3
 
-    if-ge v1, v3, :cond_10b
+    if-ge v0, v3, :cond_10b
 
     .line 277
-    invoke-virtual {v0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    invoke-virtual {v2, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
@@ -1535,7 +2003,7 @@
     .line 276
     :cond_4e
     :goto_4e
-    add-int/lit8 v1, v1, 0x1
+    add-int/lit8 v0, v0, 0x1
 
     goto :goto_2f
 
@@ -1636,7 +2104,7 @@
     invoke-virtual {v8, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 289
-    invoke-virtual {v2, v8}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+    invoke-virtual {v1, v8}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     .line 292
     :cond_ab
@@ -1735,9 +2203,9 @@
     invoke-virtual {v3, v4, v5}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     .line 301
-    invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+    invoke-virtual {v1, v3}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
     :try_end_105
-    .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_105} :catch_107
+    .catch Ljava/lang/Exception; {:try_start_18 .. :try_end_105} :catch_107
 
     goto/16 :goto_4e
 
@@ -1748,25 +2216,25 @@
     .line 308
     invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
 
-    .line 372
+    .line 342
     :cond_10b
     :goto_10b
-    return-object v2
+    return-object v1
 
     .line 311
     :cond_10c
     sget-object v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->INFO_POOL:Ljava/util/concurrent/ExecutorService;
 
     .line 312
-    new-instance v3, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$3;
+    new-instance v2, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$3;
 
-    invoke-direct {v3, p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$3;-><init>(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;)V
+    invoke-direct {v2, p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$3;-><init>(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;)V
 
-    invoke-interface {v0, v3}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+    invoke-interface {v0, v2}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
 
     move-result-object v0
 
-    .line 347
+    .line 334
     :try_start_117
     invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
 
@@ -1774,167 +2242,84 @@
 
     check-cast v0, Lorg/json/JSONArray;
 
-    .line 348
-    if-eqz v0, :cond_10b
+    .line 335
+    invoke-direct {p0, v0, v1}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->appendSponsorSegments(Lorg/json/JSONArray;Lorg/json/JSONArray;)V
 
-    .line 349
-    :goto_11f
-    invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
+    .line 336
+    const-string v0, "SkipInfo"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "[SPONSOR_DEBUG] fetch END, videoID="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBvid:Ljava/lang/String;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, ", segments="
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
 
     move-result v3
 
-    if-ge v1, v3, :cond_10b
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 350
-    invoke-virtual {v0, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    move-result-object v2
 
-    move-result-object v3
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 351
-    const-string v4, "segment"
+    move-result-object v2
 
-    invoke-virtual {v3, v4}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object v4
-
-    .line 352
-    if-eqz v4, :cond_138
-
-    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
-
-    move-result v5
-
-    const/4 v6, 0x2
-
-    if-ge v5, v6, :cond_13b
-
-    .line 349
-    :cond_138
-    :goto_138
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_11f
-
-    .line 354
-    :cond_13b
-    new-instance v5, Lorg/json/JSONObject;
-
-    invoke-direct {v5}, Lorg/json/JSONObject;-><init>()V
-
-    .line 355
-    const-string v6, "category"
-
-    invoke-virtual {v3, v6}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    .line 356
-    const-string v6, "intro"
-
-    invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_17d
-
-    const-string v3, "type"
-
-    const-string v6, "\u7247\u5934"
-
-    invoke-virtual {v5, v3, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    .line 361
-    :goto_155
-    const-string v3, "start"
-
-    const/4 v6, 0x0
-
-    invoke-virtual {v4, v6}, Lorg/json/JSONArray;->optDouble(I)D
-
-    move-result-wide v6
-
-    double-to-long v6, v6
-
-    mul-long/2addr v6, v12
-
-    invoke-virtual {v5, v3, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
-
-    .line 362
-    const-string v3, "end"
-
-    const/4 v6, 0x1
-
-    invoke-virtual {v4, v6}, Lorg/json/JSONArray;->optDouble(I)D
-
-    move-result-wide v6
-
-    double-to-long v6, v6
-
-    mul-long/2addr v6, v12
-
-    invoke-virtual {v5, v3, v6, v7}, Lorg/json/JSONObject;->put(Ljava/lang/String;J)Lorg/json/JSONObject;
-
-    .line 363
-    const-string v3, "source"
-
-    const-string v4, "sponsorblock"
-
-    invoke-virtual {v5, v3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-
-    .line 364
-    invoke-virtual {v2, v5}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
-    :try_end_177
-    .catch Ljava/lang/Exception; {:try_start_117 .. :try_end_177} :catch_178
-
-    goto :goto_138
-
-    .line 367
-    :catch_178
-    move-exception v0
-
-    .line 368
-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
+    invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    :try_end_148
+    .catch Ljava/lang/Exception; {:try_start_117 .. :try_end_148} :catch_149
 
     goto :goto_10b
 
-    .line 357
-    :cond_17d
-    :try_start_17d
-    const-string v6, "outro"
+    .line 337
+    :catch_149
+    move-exception v0
 
-    invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 338
+    const-string v2, "SkipInfo"
 
-    move-result v6
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    if-eqz v6, :cond_18d
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "type"
+    const-string v4, "[SPONSOR_DEBUG] fetch failed: "
 
-    const-string v6, "\u7247\u5c3e"
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v5, v3, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+    move-result-object v3
 
-    goto :goto_155
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
-    .line 358
-    :cond_18d
-    const-string v6, "sponsor"
+    move-result-object v0
 
-    invoke-virtual {v3, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result v3
+    move-result-object v0
 
-    if-eqz v3, :cond_138
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string v3, "type"
+    move-result-object v0
 
-    const-string v6, "\u786c\u5e7f"
+    invoke-static {v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v5, v3, v6}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-    :try_end_19c
-    .catch Ljava/lang/Exception; {:try_start_17d .. :try_end_19c} :catch_178
-
-    goto :goto_155
+    goto :goto_10b
 .end method
 
 .method private generateTimeBasedSegmentId(Lorg/json/JSONObject;)Ljava/lang/String;
@@ -1943,7 +2328,7 @@
     .prologue
     const-wide/16 v4, 0x0
 
-    .line 440
+    .line 591
     const-string v0, "type"
 
     const-string v1, "unknown"
@@ -1952,21 +2337,21 @@
 
     move-result-object v0
 
-    .line 441
+    .line 592
     const-string v1, "start"
 
     invoke-virtual {p1, v1, v4, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
     move-result-wide v2
 
-    .line 442
+    .line 593
     const-string v1, "end"
 
     invoke-virtual {p1, v1, v4, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
     move-result-wide v4
 
-    .line 443
+    .line 594
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2008,10 +2393,10 @@
     .prologue
     const/4 v0, 0x0
 
-    .line 523
+    .line 674
     const/4 v1, 0x0
 
-    .line 525
+    .line 676
     iget-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mListKey:Ljava/lang/String;
 
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -2020,7 +2405,7 @@
 
     if-nez v2, :cond_27
 
-    .line 526
+    .line 677
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2041,7 +2426,7 @@
 
     move-result-object v1
 
-    .line 527
+    .line 678
     invoke-static {}, Lcom/bilibili/tv/MainApplication;->a()Lcom/bilibili/tv/MainApplication;
 
     move-result-object v2
@@ -2050,18 +2435,18 @@
 
     move-result-object v1
 
-    .line 531
+    .line 682
     :cond_27
     if-nez v1, :cond_37
 
-    .line 532
+    .line 683
     iget-wide v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAvid:J
 
     invoke-static {v2, v3}, Lbl/abd;->getVideoSubtitleKey(J)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 533
+    .line 684
     invoke-static {}, Lcom/bilibili/tv/MainApplication;->a()Lcom/bilibili/tv/MainApplication;
 
     move-result-object v2
@@ -2070,7 +2455,7 @@
 
     move-result-object v1
 
-    .line 537
+    .line 688
     :cond_37
     if-eqz v1, :cond_3b
 
@@ -2084,26 +2469,26 @@
     .locals 2
 
     .prologue
-    .line 736
+    .line 887
     invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     if-nez v0, :cond_23
 
-    .line 737
+    .line 888
     const-string v0, "\\."
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object v0
 
-    .line 738
+    .line 889
     array-length v1, v0
 
     if-lez v1, :cond_23
 
-    .line 740
+    .line 891
     :try_start_f
     array-length v1, v0
 
@@ -2121,24 +2506,138 @@
 
     move-result v0
 
-    .line 746
+    .line 897
     :goto_1c
     return v0
 
-    .line 741
+    .line 892
     :catch_1d
     move-exception v0
 
-    .line 742
+    .line 893
     const-string v0, "unknown quality from type tag."
 
     invoke-static {v0}, Ltv/danmaku/android/log/BLog;->w(Ljava/lang/String;)V
 
-    .line 746
+    .line 897
     :cond_23
     const/4 v0, -0x1
 
     goto :goto_1c
+.end method
+
+.method private isBetterSponsorSegment(Lorg/json/JSONObject;Lorg/json/JSONObject;)Z
+    .locals 8
+
+    .prologue
+    const/4 v0, 0x1
+
+    const/4 v1, 0x0
+
+    .line 506
+    const-string v2, "locked"
+
+    invoke-virtual {p1, v2, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v2
+
+    .line 507
+    const-string v3, "locked"
+
+    invoke-virtual {p2, v3, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v3
+
+    .line 508
+    if-eq v2, v3, :cond_15
+
+    .line 509
+    if-le v2, v3, :cond_13
+
+    .line 523
+    :cond_12
+    :goto_12
+    return v0
+
+    :cond_13
+    move v0, v1
+
+    .line 509
+    goto :goto_12
+
+    .line 511
+    :cond_15
+    const-string v2, "votes"
+
+    invoke-virtual {p1, v2, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v2
+
+    .line 512
+    const-string v3, "votes"
+
+    invoke-virtual {p2, v3, v1}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
+
+    move-result v3
+
+    .line 513
+    if-eq v2, v3, :cond_27
+
+    .line 514
+    if-gt v2, v3, :cond_12
+
+    move v0, v1
+
+    goto :goto_12
+
+    .line 516
+    :cond_27
+    invoke-direct {p0, p1, v1}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v2
+
+    .line 517
+    invoke-direct {p0, p2, v1}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v4
+
+    .line 518
+    cmp-long v6, v2, v4
+
+    if-eqz v6, :cond_39
+
+    .line 519
+    cmp-long v2, v2, v4
+
+    if-ltz v2, :cond_12
+
+    move v0, v1
+
+    goto :goto_12
+
+    .line 521
+    :cond_39
+    invoke-direct {p0, p1, v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v6
+
+    sub-long v2, v6, v2
+
+    .line 522
+    invoke-direct {p0, p2, v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+
+    move-result-wide v6
+
+    sub-long v4, v6, v4
+
+    .line 523
+    cmp-long v2, v2, v4
+
+    if-ltz v2, :cond_12
+
+    move v0, v1
+
+    goto :goto_12
 .end method
 
 .method private mergeSkipSegments(Lorg/json/JSONArray;Lorg/json/JSONArray;)Lorg/json/JSONArray;
@@ -2147,14 +2646,14 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 376
+    .line 527
     const-string v0, "SkipInfo"
 
     const-string v2, "[MERGE_DEBUG] ========== mergeSkipSegments START =========="
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 377
+    .line 528
     const-string v0, "SkipInfo"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -2183,7 +2682,7 @@
 
     move v0, v1
 
-    .line 378
+    .line 529
     :goto_25
     invoke-virtual {p1}, Lorg/json/JSONArray;->length()I
 
@@ -2191,15 +2690,15 @@
 
     if-ge v0, v2, :cond_5a
 
-    .line 379
+    .line 530
     invoke-virtual {p1, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v2
 
-    .line 380
+    .line 531
     if-eqz v2, :cond_57
 
-    .line 381
+    .line 532
     const-string v3, "SkipInfo"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2236,13 +2735,13 @@
 
     invoke-static {v3, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 378
+    .line 529
     :cond_57
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_25
 
-    .line 384
+    .line 535
     :cond_5a
     const-string v0, "SkipInfo"
 
@@ -2272,7 +2771,7 @@
 
     move v0, v1
 
-    .line 385
+    .line 536
     :goto_77
     invoke-virtual {p2}, Lorg/json/JSONArray;->length()I
 
@@ -2280,15 +2779,15 @@
 
     if-ge v0, v2, :cond_ac
 
-    .line 386
+    .line 537
     invoke-virtual {p2, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v2
 
-    .line 387
+    .line 538
     if-eqz v2, :cond_a9
 
-    .line 388
+    .line 539
     const-string v3, "SkipInfo"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2325,13 +2824,13 @@
 
     invoke-static {v3, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 385
+    .line 536
     :cond_a9
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_77
 
-    .line 392
+    .line 543
     :cond_ac
     new-instance v2, Ljava/util/LinkedHashMap;
 
@@ -2339,7 +2838,7 @@
 
     move v0, v1
 
-    .line 394
+    .line 545
     :goto_b2
     invoke-virtual {p1}, Lorg/json/JSONArray;->length()I
 
@@ -2347,37 +2846,37 @@
 
     if-ge v0, v3, :cond_100
 
-    .line 395
+    .line 546
     invoke-virtual {p1, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
-    .line 396
+    .line 547
     if-nez v3, :cond_c1
 
-    .line 394
+    .line 545
     :goto_be
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_b2
 
-    .line 397
+    .line 548
     :cond_c1
     invoke-direct {p0, v3}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->generateTimeBasedSegmentId(Lorg/json/JSONObject;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 398
+    .line 549
     invoke-virtual {v2, v4}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
 
     move-result v5
 
     if-nez v5, :cond_e7
 
-    .line 399
+    .line 550
     invoke-virtual {v2, v4, v3}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 400
+    .line 551
     const-string v3, "SkipInfo"
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -2402,7 +2901,7 @@
 
     goto :goto_be
 
-    .line 402
+    .line 553
     :cond_e7
     const-string v3, "SkipInfo"
 
@@ -2428,7 +2927,7 @@
 
     goto :goto_be
 
-    .line 406
+    .line 557
     :cond_100
     :goto_100
     invoke-virtual {p2}, Lorg/json/JSONArray;->length()I
@@ -2437,37 +2936,37 @@
 
     if-ge v1, v0, :cond_164
 
-    .line 407
+    .line 558
     invoke-virtual {p2, v1}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v0
 
-    .line 408
+    .line 559
     if-nez v0, :cond_10f
 
-    .line 406
+    .line 557
     :goto_10c
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_100
 
-    .line 409
+    .line 560
     :cond_10f
     invoke-direct {p0, v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->generateTimeBasedSegmentId(Lorg/json/JSONObject;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 410
+    .line 561
     invoke-virtual {v2, v3}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
 
     move-result v4
 
     if-nez v4, :cond_135
 
-    .line 411
+    .line 562
     invoke-virtual {v2, v3, v0}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 412
+    .line 563
     const-string v0, "SkipInfo"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2492,7 +2991,7 @@
 
     goto :goto_10c
 
-    .line 414
+    .line 565
     :cond_135
     const-string v4, "SkipInfo"
 
@@ -2540,13 +3039,13 @@
 
     goto :goto_10c
 
-    .line 418
+    .line 569
     :cond_164
     new-instance v1, Lorg/json/JSONArray;
 
     invoke-direct {v1}, Lorg/json/JSONArray;-><init>()V
 
-    .line 419
+    .line 570
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
@@ -2555,14 +3054,14 @@
 
     invoke-direct {v0, v2}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    .line 420
+    .line 571
     new-instance v2, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$4;
 
     invoke-direct {v2, p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$4;-><init>(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;)V
 
     invoke-static {v0, v2}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 429
+    .line 580
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -2580,10 +3079,10 @@
 
     check-cast v0, Lorg/json/JSONObject;
 
-    .line 430
+    .line 581
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    .line 431
+    .line 582
     const-string v3, "SkipInfo"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -2662,7 +3161,7 @@
 
     goto :goto_17e
 
-    .line 434
+    .line 585
     :cond_1dc
     const-string v0, "SkipInfo"
 
@@ -2690,7 +3189,7 @@
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 436
+    .line 587
     return-object v1
 .end method
 
@@ -2778,13 +3277,522 @@
     goto :goto_c
 .end method
 
+.method private requestSponsorVideos(Ljava/lang/String;Ljava/lang/String;)Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+    .locals 7
+
+    .prologue
+    const/4 v6, 0x0
+
+    const/4 v2, 0x1
+
+    const/4 v1, 0x0
+
+    .line 368
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "/skipSegments/"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "?"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v3, "category=sponsor&category=intro&category=outro"
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 369
+    const-string v3, "SkipInfo"
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "[SPONSOR_DEBUG] request "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 371
+    :try_start_3e
+    new-instance v3, Lbl/qa$a;
+
+    const-class v4, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$JsonResponse;
+
+    invoke-direct {v3, v4}, Lbl/qa$a;-><init>(Ljava/lang/Class;)V
+
+    .line 372
+    invoke-virtual {v3, v0}, Lbl/qa$a;->a(Ljava/lang/String;)Lbl/qa$a;
+
+    move-result-object v0
+
+    const/4 v3, 0x1
+
+    .line 373
+    invoke-virtual {v0, v3}, Lbl/qa$a;->a(Z)Lbl/qa$a;
+
+    move-result-object v0
+
+    const-string v3, "MyBLBL/1.0"
+
+    .line 374
+    invoke-virtual {v0, v3}, Lbl/qa$a;->b(Ljava/lang/String;)Lbl/qa$a;
+
+    move-result-object v0
+
+    const-string v3, "origin"
+
+    const-string v4, "com.mytvb"
+
+    .line 375
+    invoke-virtual {v0, v3, v4}, Lbl/qa$a;->a(Ljava/lang/String;Ljava/lang/String;)Lbl/qa$a;
+
+    move-result-object v0
+
+    const-string v3, "x-ext-version"
+
+    const-string v4, "0.13.0"
+
+    .line 376
+    invoke-virtual {v0, v3, v4}, Lbl/qa$a;->a(Ljava/lang/String;Ljava/lang/String;)Lbl/qa$a;
+
+    move-result-object v0
+
+    .line 377
+    invoke-virtual {v0}, Lbl/qa$a;->a()Lbl/qa;
+
+    move-result-object v0
+
+    const-string v3, "GET"
+
+    .line 371
+    invoke-static {v0, v3}, Lbl/pz;->a(Lbl/qa;Ljava/lang/String;)Lbl/qe;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$JsonResponse;
+
+    .line 378
+    if-nez v0, :cond_7a
+
+    .line 379
+    new-instance v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+
+    const/4 v1, 0x0
+
+    const/4 v3, 0x0
+
+    invoke-direct {v0, v1, v3}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;-><init>(Lorg/json/JSONArray;Z)V
+
+    .line 390
+    :goto_79
+    return-object v0
+
+    .line 381
+    :cond_7a
+    invoke-virtual {v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$JsonResponse;->b()I
+
+    move-result v3
+
+    .line 382
+    const/16 v4, 0xc8
+
+    if-ne v3, v4, :cond_8e
+
+    .line 383
+    new-instance v1, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+
+    invoke-virtual {v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$JsonResponse;->result2()Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    const/4 v3, 0x0
+
+    invoke-direct {v1, v0, v3}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;-><init>(Lorg/json/JSONArray;Z)V
+
+    move-object v0, v1
+
+    goto :goto_79
+
+    .line 385
+    :cond_8e
+    const-string v0, "SkipInfo"
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "[SPONSOR_DEBUG] request failed code="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " base="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v0, v4}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 387
+    new-instance v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+
+    const/4 v4, 0x0
+
+    if-eqz v3, :cond_b9
+
+    const/16 v5, 0x194
+
+    if-ne v3, v5, :cond_ba
+
+    :cond_b9
+    move v1, v2
+
+    :cond_ba
+    invoke-direct {v0, v4, v1}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;-><init>(Lorg/json/JSONArray;Z)V
+    :try_end_bd
+    .catch Ljava/lang/Exception; {:try_start_3e .. :try_end_bd} :catch_be
+
+    goto :goto_79
+
+    .line 388
+    :catch_be
+    move-exception v0
+
+    .line 389
+    const-string v1, "SkipInfo"
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "[SPONSOR_DEBUG] request error: "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 390
+    new-instance v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;
+
+    invoke-direct {v0, v6, v2}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$SponsorFetchResult;-><init>(Lorg/json/JSONArray;Z)V
+
+    goto :goto_79
+.end method
+
+.method private sha256Prefix(Ljava/lang/String;)Ljava/lang/String;
+    .locals 8
+
+    .prologue
+    const/4 v7, 0x4
+
+    const/4 v0, 0x0
+
+    .line 396
+    :try_start_2
+    const-string v1, "SHA-256"
+
+    invoke-static {v1}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+
+    move-result-object v1
+
+    .line 397
+    const-string v2, "UTF-8"
+
+    invoke-virtual {p1, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/security/MessageDigest;->digest([B)[B
+
+    move-result-object v1
+
+    .line 398
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const/4 v3, 0x4
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    .line 399
+    :goto_18
+    array-length v3, v1
+
+    if-ge v0, v3, :cond_3b
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v3
+
+    if-ge v3, v7, :cond_3b
+
+    .line 400
+    const-string v3, "%02x"
+
+    const/4 v4, 0x1
+
+    new-array v4, v4, [Ljava/lang/Object;
+
+    const/4 v5, 0x0
+
+    aget-byte v6, v1, v0
+
+    and-int/lit16 v6, v6, 0xff
+
+    invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v6
+
+    aput-object v6, v4, v5
+
+    invoke-static {v3, v4}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 399
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_18
+
+    .line 402
+    :cond_3b
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    :try_end_3e
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_3e} :catch_40
+
+    move-result-object v0
+
+    .line 405
+    :goto_3f
+    return-object v0
+
+    .line 403
+    :catch_40
+    move-exception v0
+
+    .line 404
+    const-string v1, "SkipInfo"
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "[SPONSOR_DEBUG] sha256 error: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 405
+    const-string v0, ""
+
+    goto :goto_3f
+.end method
+
+.method private sponsorCategoryToType(Ljava/lang/String;)Ljava/lang/String;
+    .locals 1
+
+    .prologue
+    .line 481
+    const-string v0, "intro"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_b
+
+    .line 482
+    const-string v0, "\u7247\u5934"
+
+    .line 490
+    :goto_a
+    return-object v0
+
+    .line 484
+    :cond_b
+    const-string v0, "outro"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_16
+
+    .line 485
+    const-string v0, "\u7247\u5c3e"
+
+    goto :goto_a
+
+    .line 487
+    :cond_16
+    const-string v0, "sponsor"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_21
+
+    .line 488
+    const-string v0, "\u786c\u5e7f"
+
+    goto :goto_a
+
+    .line 490
+    :cond_21
+    const/4 v0, 0x0
+
+    goto :goto_a
+.end method
+
+.method private sponsorSegmentTimeMs(Lorg/json/JSONObject;I)J
+    .locals 6
+
+    .prologue
+    const-wide/16 v0, -0x1
+
+    .line 494
+    const-string v2, "segment"
+
+    invoke-virtual {p1, v2}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v2
+
+    .line 495
+    if-eqz v2, :cond_10
+
+    invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
+
+    move-result v3
+
+    if-gt v3, p2, :cond_11
+
+    .line 502
+    :cond_10
+    :goto_10
+    return-wide v0
+
+    .line 498
+    :cond_11
+    const-wide/high16 v4, -0x4010000000000000L    # -1.0
+
+    invoke-virtual {v2, p2, v4, v5}, Lorg/json/JSONArray;->optDouble(ID)D
+
+    move-result-wide v2
+
+    .line 499
+    invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v4
+
+    if-nez v4, :cond_10
+
+    invoke-static {v2, v3}, Ljava/lang/Double;->isInfinite(D)Z
+
+    move-result v4
+
+    if-nez v4, :cond_10
+
+    const-wide/16 v4, 0x0
+
+    cmpg-double v4, v2, v4
+
+    if-ltz v4, :cond_10
+
+    .line 502
+    const-wide v0, 0x408f400000000000L    # 1000.0
+
+    mul-double/2addr v0, v2
+
+    double-to-long v0, v0
+
+    goto :goto_10
+.end method
+
 
 # virtual methods
 .method public describeContents()I
     .locals 1
 
     .prologue
-    .line 548
+    .line 699
     const/4 v0, 0x0
 
     return v0
@@ -2794,19 +3802,19 @@
     .locals 2
 
     .prologue
-    .line 587
+    .line 738
     invoke-virtual {p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->isRound()Z
 
     move-result v0
 
     if-eqz v0, :cond_a
 
-    .line 588
+    .line 739
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRoomId:I
 
     int-to-long v0, v0
 
-    .line 590
+    .line 741
     :goto_9
     return-wide v0
 
@@ -2820,10 +3828,10 @@
     .locals 2
 
     .prologue
-    .line 731
+    .line 882
     iget v1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExpectedQuality:I
 
-    .line 732
+    .line 883
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExpectedTypeTag:Ljava/lang/String;
 
     invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -2853,7 +3861,7 @@
     .prologue
     const-wide/16 v0, 0x0
 
-    .line 719
+    .line 870
     iget-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mSeasonId:Ljava/lang/String;
 
     invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
@@ -2862,11 +3870,11 @@
 
     if-eqz v2, :cond_b
 
-    .line 725
+    .line 876
     :goto_a
     return-wide v0
 
-    .line 723
+    .line 874
     :cond_b
     :try_start_b
     iget-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mSeasonId:Ljava/lang/String;
@@ -2879,7 +3887,7 @@
 
     goto :goto_a
 
-    .line 724
+    .line 875
     :catch_12
     move-exception v2
 
@@ -2922,12 +3930,12 @@
     .locals 1
 
     .prologue
-    .line 464
+    .line 615
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->initPlayInfo(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$PlayInfoCallback;)V
 
-    .line 465
+    .line 616
     return-void
 .end method
 
@@ -2937,19 +3945,19 @@
     .prologue
     const/4 v4, -0x1
 
-    .line 472
+    .line 623
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->playInfoLoaded:Z
 
     if-eqz v0, :cond_11
 
-    .line 473
+    .line 624
     if-eqz p1, :cond_10
 
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->view_points:Lorg/json/JSONArray;
 
     if-eqz v0, :cond_10
 
-    .line 475
+    .line 626
     :try_start_b
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->view_points:Lorg/json/JSONArray;
 
@@ -2957,20 +3965,20 @@
     :try_end_10
     .catch Ljava/lang/Throwable; {:try_start_b .. :try_end_10} :catch_a9
 
-    .line 520
+    .line 671
     :cond_10
     :goto_10
     return-void
 
-    .line 481
+    .line 632
     :cond_11
     invoke-virtual {p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->getSkipInfo()V
 
-    .line 484
+    .line 635
     :try_start_14
     sget-object v1, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->INFO_POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 485
+    .line 636
     new-instance v0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$5;
 
     invoke-direct {v0, p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$5;-><init>(Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;)V
@@ -2979,14 +3987,14 @@
 
     move-result-object v0
 
-    .line 490
+    .line 641
     invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
 
     move-result-object v0
 
     check-cast v0, Lorg/json/JSONObject;
 
-    .line 492
+    .line 643
     const-string v2, "data"
 
     invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -3001,12 +4009,12 @@
 
     iput-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->subtitle_info:Lorg/json/JSONObject;
 
-    .line 494
+    .line 645
     const/4 v2, 0x1
 
     iput-boolean v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->playInfoLoaded:Z
 
-    .line 496
+    .line 647
     const-string v2, "data"
 
     invoke-virtual {v0, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -3019,7 +4027,7 @@
 
     move-result-object v0
 
-    .line 497
+    .line 648
     if-eqz v0, :cond_51
 
     invoke-virtual {v0}, Lorg/json/JSONArray;->length()I
@@ -3028,16 +4036,16 @@
 
     if-lez v2, :cond_51
 
-    .line 498
+    .line 649
     iput-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->view_points:Lorg/json/JSONArray;
 
-    .line 499
+    .line 650
     if-eqz p1, :cond_51
 
-    .line 500
+    .line 651
     invoke-interface {p1, v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$PlayInfoCallback;->onPlayInfoReady(Lorg/json/JSONArray;)V
 
-    .line 504
+    .line 655
     :cond_51
     invoke-direct {p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->getCachedSubtitleId()I
 
@@ -3045,7 +4053,7 @@
 
     add-int/lit8 v0, v0, -0x1
 
-    .line 506
+    .line 657
     if-eq v0, v4, :cond_67
 
     iget-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->subtitle_info:Lorg/json/JSONObject;
@@ -3071,22 +4079,22 @@
 
     goto :goto_10
 
-    .line 514
+    .line 665
     :catch_6b
     move-exception v0
 
-    .line 515
+    .line 666
     invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
 
-    .line 516
+    .line 667
     if-eqz p1, :cond_10
 
-    .line 517
+    .line 668
     invoke-interface {p1, v0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$PlayInfoCallback;->onPlayInfoFailed(Ljava/lang/Exception;)V
 
     goto :goto_10
 
-    .line 507
+    .line 658
     :cond_75
     if-ge v0, v4, :cond_92
 
@@ -3119,7 +4127,7 @@
 
     if-nez v2, :cond_10
 
-    .line 508
+    .line 659
     :cond_92
     iget-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->subtitle_info:Lorg/json/JSONObject;
 
@@ -3133,7 +4141,7 @@
 
     move-result-object v0
 
-    .line 513
+    .line 664
     invoke-interface {v0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
 
     move-result-object v0
@@ -3146,7 +4154,7 @@
 
     goto/16 :goto_10
 
-    .line 476
+    .line 627
     :catch_a9
     move-exception v0
 
@@ -3157,7 +4165,7 @@
     .locals 4
 
     .prologue
-    .line 579
+    .line 730
     iget-wide v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEpisodeId:J
 
     const-wide/16 v2, 0x0
@@ -3181,7 +4189,7 @@
     .locals 2
 
     .prologue
-    .line 583
+    .line 734
     const-string v0, "clip"
 
     iget-object v1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mFrom:Ljava/lang/String;
@@ -3197,7 +4205,7 @@
     .locals 4
 
     .prologue
-    .line 571
+    .line 722
     iget-wide v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
 
     const-wide/16 v2, 0x0
@@ -3221,7 +4229,7 @@
     .locals 2
 
     .prologue
-    .line 575
+    .line 726
     const-string v0, "live"
 
     iget-object v1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mFrom:Ljava/lang/String;
@@ -3254,7 +4262,7 @@
     .locals 4
 
     .prologue
-    .line 598
+    .line 749
     iget-wide v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
 
     const-wide/16 v2, 0x0
@@ -3286,7 +4294,7 @@
     .locals 1
 
     .prologue
-    .line 594
+    .line 745
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRoomId:I
 
     if-lez v0, :cond_6
@@ -3306,7 +4314,7 @@
     .locals 11
 
     .prologue
-    .line 709
+    .line 860
     new-instance v1, Lcom/bilibili/lib/media/resolver/params/ResolveMediaResourceParams;
 
     iget-wide v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAvid:J
@@ -3332,7 +4340,7 @@
     .locals 13
 
     .prologue
-    .line 713
+    .line 864
     new-instance v0, Lcom/bilibili/lib/media/resolver/params/ResolveResourceExtra;
 
     iget-boolean v1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mHasAlias:Z
@@ -3363,7 +4371,7 @@
 
     invoke-direct/range {v0 .. v10}, Lcom/bilibili/lib/media/resolver/params/ResolveResourceExtra;-><init>(ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;)V
 
-    .line 714
+    .line 865
     iget-object v1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExtraParams:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
     const-string v2, "season_type"
@@ -3386,7 +4394,7 @@
 
     invoke-virtual {v0, v1}, Lcom/bilibili/lib/media/resolver/params/ResolveResourceExtra;->b(I)V
 
-    .line 715
+    .line 866
     return-object v0
 .end method
 
@@ -3394,7 +4402,7 @@
     .locals 4
 
     .prologue
-    .line 447
+    .line 598
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->clip_info_list:Lorg/json/JSONArray;
 
     if-eqz v0, :cond_c
@@ -3407,23 +4415,23 @@
 
     if-nez v0, :cond_d
 
-    .line 461
+    .line 612
     :cond_c
     :goto_c
     return-void
 
-    .line 451
+    .line 602
     :cond_d
     invoke-direct {p0}, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->extractSkipInfoFromClipInfoList()Lorg/json/JSONArray;
 
     move-result-object v1
 
-    .line 453
+    .line 604
     new-instance v2, Lorg/json/JSONArray;
 
     invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
 
-    .line 454
+    .line 605
     const/4 v0, 0x0
 
     :goto_17
@@ -3433,27 +4441,27 @@
 
     if-ge v0, v3, :cond_2a
 
-    .line 455
+    .line 606
     invoke-virtual {v1, v0}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
-    .line 456
+    .line 607
     if-nez v3, :cond_26
 
-    .line 454
+    .line 605
     :goto_23
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_17
 
-    .line 457
+    .line 608
     :cond_26
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     goto :goto_23
 
-    .line 460
+    .line 611
     :cond_2a
     iput-object v2, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->skips:Lorg/json/JSONArray;
 
@@ -3468,42 +4476,42 @@
 
     const/4 v2, 0x0
 
-    .line 603
+    .line 754
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mFrom:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 604
+    .line 755
     iget-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCid:J
 
     invoke-virtual {p1, v4, v5}, Landroid/os/Parcel;->writeLong(J)V
 
-    .line 605
+    .line 756
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mVid:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 606
+    .line 757
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mLink:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 607
+    .line 758
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRawVid:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 608
+    .line 759
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPageIndex:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 609
+    .line 760
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPageTitle:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 610
+    .line 761
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mHasAlias:Z
 
     if-eqz v0, :cond_e4
@@ -3513,27 +4521,27 @@
     :goto_2a
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeByte(B)V
 
-    .line 611
+    .line 762
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mSpid:I
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 612
+    .line 763
     iget-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAvid:J
 
     invoke-virtual {p1, v4, v5}, Landroid/os/Parcel;->writeLong(J)V
 
-    .line 613
+    .line 764
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPage:I
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 614
+    .line 765
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mTid:I
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 615
+    .line 766
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mRequestFromDownloader:Z
 
     if-eqz v0, :cond_e7
@@ -3543,22 +4551,22 @@
     :goto_46
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeByte(B)V
 
-    .line 616
+    .line 767
     iget-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEpisodeId:J
 
     invoke-virtual {p1, v4, v5}, Landroid/os/Parcel;->writeLong(J)V
 
-    .line 617
+    .line 768
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mSeasonId:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 618
+    .line 769
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEpCover:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 619
+    .line 770
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mResolveBiliCdnPlay:Z
 
     if-eqz v0, :cond_ea
@@ -3568,37 +4576,37 @@
     :goto_5d
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeByte(B)V
 
-    .line 620
+    .line 771
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExpectedQuality:I
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 621
+    .line 772
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExpectedTypeTag:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 622
+    .line 773
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mUserAgent:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 623
+    .line 774
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mWeb:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 624
+    .line 775
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mCodecMode:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 625
+    .line 776
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mExtraParams:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$ExtraParams;
 
     invoke-virtual {p1, v0, p2}, Landroid/os/Parcel;->writeParcelable(Landroid/os/Parcelable;I)V
 
-    .line 626
+    .line 777
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mEnablePlayUrlHttps:Z
 
     if-eqz v0, :cond_ed
@@ -3608,27 +4616,27 @@
     :goto_83
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeByte(B)V
 
-    .line 627
+    .line 778
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAdParams:Lcom/bilibili/tv/player/basic/context/AdParams;
 
     invoke-virtual {p1, v0, p2}, Landroid/os/Parcel;->writeParcelable(Landroid/os/Parcelable;I)V
 
-    .line 628
+    .line 779
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mType:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 630
+    .line 781
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mProgress:I
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 631
+    .line 782
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBvid:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 632
+    .line 783
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mNoHistoryPlay:Z
 
     if-eqz v0, :cond_ef
@@ -3638,47 +4646,47 @@
     :goto_9f
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeByte(B)V
 
-    .line 633
+    .line 784
     iget v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mDuration:I
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeInt(I)V
 
-    .line 635
+    .line 786
     iget-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mMid:J
 
     invoke-virtual {p1, v4, v5}, Landroid/os/Parcel;->writeLong(J)V
 
-    .line 637
+    .line 788
     iget-wide v4, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPubDate:J
 
     invoke-virtual {p1, v4, v5}, Landroid/os/Parcel;->writeLong(J)V
 
-    .line 638
+    .line 789
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mAuthor:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 639
+    .line 790
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mPlays:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 640
+    .line 791
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mDanmakus:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 641
+    .line 792
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBadgeText:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 642
+    .line 793
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mBadgeBgColor:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 643
+    .line 794
     iget-boolean v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mHideUpIcon:Z
 
     if-eqz v0, :cond_f1
@@ -3686,17 +4694,17 @@
     :goto_ce
     invoke-virtual {p1, v1}, Landroid/os/Parcel;->writeByte(B)V
 
-    .line 644
+    .line 795
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->mListKey:Ljava/lang/String;
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 646
+    .line 797
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->view_points:Lorg/json/JSONArray;
 
     if-eqz v0, :cond_f3
 
-    .line 647
+    .line 798
     iget-object v0, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;->view_points:Lorg/json/JSONArray;
 
     invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
@@ -3705,47 +4713,47 @@
 
     invoke-virtual {p1, v0}, Landroid/os/Parcel;->writeString(Ljava/lang/String;)V
 
-    .line 651
+    .line 802
     :goto_e3
     return-void
 
     :cond_e4
     move v0, v2
 
-    .line 610
+    .line 761
     goto/16 :goto_2a
 
     :cond_e7
     move v0, v2
 
-    .line 615
+    .line 766
     goto/16 :goto_46
 
     :cond_ea
     move v0, v2
 
-    .line 619
+    .line 770
     goto/16 :goto_5d
 
     :cond_ed
     move v0, v2
 
-    .line 626
+    .line 777
     goto :goto_83
 
     :cond_ef
     move v0, v2
 
-    .line 632
+    .line 783
     goto :goto_9f
 
     :cond_f1
     move v1, v2
 
-    .line 643
+    .line 794
     goto :goto_ce
 
-    .line 649
+    .line 800
     :cond_f3
     const-string v0, ""
 

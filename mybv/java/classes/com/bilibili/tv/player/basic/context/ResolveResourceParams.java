@@ -17,8 +17,8 @@ import bl.qb;
 import bl.qe;
 import bl.mg;
 import bl.abd;
-import bl.QfNoTs;
 import org.json.*;
+import java.security.MessageDigest;
 import java.util.*;
 import mybl.BiliFilter;
 import java.util.concurrent.*;
@@ -312,64 +312,215 @@ public class ResolveResourceParams implements Parcelable, Serializable {
             Future<JSONArray> future = threadPool.submit(new Callable<JSONArray>() {
                 @Override
                 public JSONArray call() {
-                    String httpsUrl = "https://bsbsb.top/api/skipSegments";
-                    String httpUrl = "http://bsbsb.top/api/skipSegments";
-                    String videoID = String.valueOf(ResolveResourceParams.this.mBvid);
-                    // 无论实验室开关状态如何，都请求全部类别数据（用于截图菜单badge显示）
-                    String categories = "[\"intro\",\"outro\",\"sponsor\"]";
-
-                    try {
-                        JSONArray result = ((JsonResponse) pz.a(new qa.a(JsonResponse.class)
-                            .a(httpsUrl).a(true)
-                            .b("videoID", videoID)
-                            .b("categories", categories)
-                            .b("actionType", "skip")
-                            .a(new QfNoTs()).a(), "GET")).result2();
-                        if (result != null && result.length() > 0) {
-                            return result;
-                        }
-                    } catch (Exception e) {
-                    }
-
-                    try {
-                        return ((JsonResponse) pz.a(new qa.a(JsonResponse.class)
-                            .a(httpUrl).a(true)
-                            .b("videoID", videoID)
-                            .b("categories", categories)
-                            .b("actionType", "skip")
-                            .a(new QfNoTs()).a(), "GET")).result2();
-                    } catch (Exception e) {
+                    String bvid = ResolveResourceParams.this.mBvid;
+                    if (TextUtils.isEmpty(bvid)) {
                         return null;
                     }
+                    String hashPrefix = sha256Prefix(bvid);
+                    if (TextUtils.isEmpty(hashPrefix)) {
+                        return null;
+                    }
+                    // 社区新站：GET {base}/skipSegments/{bvid 的 sha256 前 4 位}?category=...
+                    SponsorFetchResult attempt = requestSponsorVideos(SPONSOR_API_BASE, hashPrefix);
+                    // 404=旧站关停/路由不存在，code=0=网络不可达，均回退镜像重试
+                    if (attempt.fallbackNeeded) {
+                        Log.w("SkipInfo", "[SPONSOR_DEBUG] 主站不可用，回退镜像 " + SPONSOR_API_FALLBACK_BASE);
+                        attempt = requestSponsorVideos(SPONSOR_API_FALLBACK_BASE, hashPrefix);
+                    }
+                    return attempt.videos;
                 }
             });
             try {
-                JSONArray datas = future.get();
-                if (datas != null) {
-                    for (int i = 0; i < datas.length(); i++) {
-                        JSONObject item = datas.optJSONObject(i);
-                        JSONArray segment = item.optJSONArray("segment");
-                        if (segment == null || segment.length() < 2) continue;
-                        
-                        JSONObject skip_info = new JSONObject();
-                        String c = item.optString("category");
-                        if (c.equals("intro")) skip_info.put("type", "片头");
-                        else if (c.equals("outro")) skip_info.put("type", "片尾");
-                        else if (c.equals("sponsor")) skip_info.put("type", "硬广");
-                        else continue;
-                        
-                        skip_info.put("start", (long) segment.optDouble(0) * 1000);
-                        skip_info.put("end", (long) segment.optDouble(1) * 1000);
-                        skip_info.put("source", "sponsorblock");
-                        result.put(skip_info);
-                    }
-                }
+                JSONArray videos = future.get();
+                appendSponsorSegments(videos, result);
+                Log.i("SkipInfo", "[SPONSOR_DEBUG] fetch END, videoID=" + this.mBvid + ", segments=" + result.length());
             } catch (Exception e) {
-                e.printStackTrace();
+                Log.e("SkipInfo", "[SPONSOR_DEBUG] fetch failed: " + e.getMessage());
             }
         }
         
         return result;
+    }
+
+    /**
+     * 社区新站地址（BilibiliSponsorBlock 复活版，2026-12 起）。
+     * 旧官方服务 bsbsb.top 已关停（恒 404），不再保留。
+     */
+    private static final String SPONSOR_API_BASE = "https://bsb.prts.cc/api";
+    private static final String SPONSOR_API_FALLBACK_BASE = "https://bsb.mugendaimewtype.com/api";
+    /**
+     * 拉取类别：恰饭、片头、片尾。新接口要求同一 query key 重复传参，
+     * qa 的参数容器是 Map 无法重复，故直接拼进 URL（不设置 qf 编码器）。
+     */
+    private static final String SPONSOR_API_CATEGORIES = "category=sponsor&category=intro&category=outro";
+
+    private static final class SponsorFetchResult {
+        final JSONArray videos;
+        final boolean fallbackNeeded;
+
+        SponsorFetchResult(JSONArray videos, boolean fallbackNeeded) {
+            this.videos = videos;
+            this.fallbackNeeded = fallbackNeeded;
+        }
+    }
+
+    private SponsorFetchResult requestSponsorVideos(String baseUrl, String hashPrefix) {
+        String url = baseUrl + "/skipSegments/" + hashPrefix + "?" + SPONSOR_API_CATEGORIES;
+        Log.i("SkipInfo", "[SPONSOR_DEBUG] request " + url);
+        try {
+            JsonResponse response = (JsonResponse) pz.a(new qa.a(JsonResponse.class)
+                .a(url)
+                .a(true)
+                .b("BilibiliSponsorBlock/1.0")
+                .a("origin", "com.bilibili.tv.player.basic")
+                .a("x-ext-version", "0.13.0")
+                .a(), "GET");
+            if (response == null) {
+                return new SponsorFetchResult(null, false);
+            }
+            int code = response.b();
+            if (code == 200) {
+                return new SponsorFetchResult(response.result2(), false);
+            }
+            Log.w("SkipInfo", "[SPONSOR_DEBUG] request failed code=" + code + " base=" + baseUrl);
+            // 404=服务关停/路由不存在；code==0（pz 连不上时不写状态码）=网络不可达
+            return new SponsorFetchResult(null, code == 0 || code == 404);
+        } catch (Exception e) {
+            Log.e("SkipInfo", "[SPONSOR_DEBUG] request error: " + e.getMessage());
+            return new SponsorFetchResult(null, true);
+        }
+    }
+
+    private String sha256Prefix(String input) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(input.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder(4);
+            for (int i = 0; i < hash.length && sb.length() < 4; i++) {
+                sb.append(String.format("%02x", hash[i] & 0xFF));
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            Log.e("SkipInfo", "[SPONSOR_DEBUG] sha256 error: " + e.getMessage());
+            return "";
+        }
+    }
+
+    /**
+     * 解析 hash 前缀接口响应：[{videoID, segments:[{segment:[startSec,endSec], UUID, category, actionType, cid, locked, votes}]}]
+     * 按 bvid / cid 过滤后转成本项目通用的 {type,start,end,source} 片段格式。
+     */
+    private void appendSponsorSegments(JSONArray videos, JSONArray result) {
+        if (videos == null || videos.length() == 0) {
+            return;
+        }
+        String bvid = this.mBvid;
+        for (int v = 0; v < videos.length(); v++) {
+            JSONObject video = videos.optJSONObject(v);
+            if (video == null || !video.optString("videoID").equals(bvid)) {
+                continue;
+            }
+            JSONArray segments = video.optJSONArray("segments");
+            if (segments == null) {
+                continue;
+            }
+            // 同 UUID 多次提交时按 锁定 > 票数 > 起点更早 > 片段更短 取一条
+            LinkedHashMap<String, JSONObject> deduped = new LinkedHashMap<>();
+            for (int i = 0; i < segments.length(); i++) {
+                JSONObject segment = segments.optJSONObject(i);
+                if (segment == null) {
+                    continue;
+                }
+                String actionType = segment.optString("actionType", "skip");
+                // 本项目的空降逻辑只支持跳转，静音(mute)/整集(full)标记不适用
+                if (!TextUtils.isEmpty(actionType) && !"skip".equals(actionType)) {
+                    continue;
+                }
+                String segmentCid = segment.optString("cid", "");
+                if (this.mCid > 0L && !TextUtils.isEmpty(segmentCid)
+                        && !String.valueOf(this.mCid).equals(segmentCid)) {
+                    continue;
+                }
+                if (sponsorCategoryToType(segment.optString("category")) == null) {
+                    continue;
+                }
+                long start = sponsorSegmentTimeMs(segment, 0);
+                long end = sponsorSegmentTimeMs(segment, 1);
+                if (start < 0L || end <= start) {
+                    continue;
+                }
+                String uuid = segment.optString("UUID", "");
+                String key = TextUtils.isEmpty(uuid)
+                        ? segment.optString("category") + ":" + start + "-" + end
+                        : uuid;
+                JSONObject existing = deduped.get(key);
+                if (existing == null || isBetterSponsorSegment(segment, existing)) {
+                    deduped.put(key, segment);
+                }
+            }
+            for (JSONObject segment : deduped.values()) {
+                String type = sponsorCategoryToType(segment.optString("category"));
+                if (type == null) {
+                    continue;
+                }
+                try {
+                    JSONObject skipInfo = new JSONObject();
+                    skipInfo.put("type", type);
+                    skipInfo.put("start", sponsorSegmentTimeMs(segment, 0));
+                    skipInfo.put("end", sponsorSegmentTimeMs(segment, 1));
+                    skipInfo.put("source", "sponsorblock");
+                    result.put(skipInfo);
+                } catch (JSONException e) {
+                    Log.e("SkipInfo", "[SPONSOR_DEBUG] build segment failed: " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    private String sponsorCategoryToType(String category) {
+        if ("intro".equals(category)) {
+            return "片头";
+        }
+        if ("outro".equals(category)) {
+            return "片尾";
+        }
+        if ("sponsor".equals(category)) {
+            return "硬广";
+        }
+        return null;
+    }
+
+    private long sponsorSegmentTimeMs(JSONObject segment, int index) {
+        JSONArray range = segment.optJSONArray("segment");
+        if (range == null || range.length() <= index) {
+            return -1L;
+        }
+        double seconds = range.optDouble(index, -1d);
+        if (Double.isNaN(seconds) || Double.isInfinite(seconds) || seconds < 0d) {
+            return -1L;
+        }
+        return (long) (seconds * 1000d);
+    }
+
+    private boolean isBetterSponsorSegment(JSONObject candidate, JSONObject current) {
+        int candidateLocked = candidate.optInt("locked", 0);
+        int currentLocked = current.optInt("locked", 0);
+        if (candidateLocked != currentLocked) {
+            return candidateLocked > currentLocked;
+        }
+        int candidateVotes = candidate.optInt("votes", 0);
+        int currentVotes = current.optInt("votes", 0);
+        if (candidateVotes != currentVotes) {
+            return candidateVotes > currentVotes;
+        }
+        long candidateStart = sponsorSegmentTimeMs(candidate, 0);
+        long currentStart = sponsorSegmentTimeMs(current, 0);
+        if (candidateStart != currentStart) {
+            return candidateStart < currentStart;
+        }
+        long candidateLength = sponsorSegmentTimeMs(candidate, 1) - candidateStart;
+        long currentLength = sponsorSegmentTimeMs(current, 1) - currentStart;
+        return candidateLength < currentLength;
     }
     
     private JSONArray mergeSkipSegments(JSONArray clipSegments, JSONArray sponsorBlockSegments) {

@@ -36,7 +36,7 @@
     .locals 0
 
     .prologue
-    .line 420
+    .line 571
     iput-object p1, p0, Lcom/bilibili/tv/player/basic/context/ResolveResourceParams$4;->this$0:Lcom/bilibili/tv/player/basic/context/ResolveResourceParams;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -50,7 +50,7 @@
     .locals 1
 
     .prologue
-    .line 420
+    .line 571
     check-cast p1, Lorg/json/JSONObject;
 
     check-cast p2, Lorg/json/JSONObject;
@@ -68,21 +68,21 @@
     .prologue
     const-wide/16 v4, 0x0
 
-    .line 423
+    .line 574
     const-string v0, "start"
 
     invoke-virtual {p1, v0, v4, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
     move-result-wide v0
 
-    .line 424
+    .line 575
     const-string v2, "start"
 
     invoke-virtual {p2, v2, v4, v5}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
     move-result-wide v2
 
-    .line 425
+    .line 576
     cmp-long v4, v0, v2
 
     if-gez v4, :cond_14

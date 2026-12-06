@@ -3,10 +3,10 @@
     "id":  "",
     "publishTime":  0,
     "apkUrl":  "https://github.com/uiiang/bilibilitv1.6.6-repair-uiiang/raw/refs/heads/main/mybv.apk",
-    "newFeature":  "1. 兼容低系统版本，解决android 4.x crash问题\n2. 优化切换下一集速度\n3. 视频卡片显示角标信息",
-    "versionName":  "1.6.6.20261124",
-    "versionCode":  20261124,
+    "newFeature":  "1. 更新第三方跳过数据源接口",
+    "versionName":  "1.6.6.20261206",
+    "versionCode":  20261206,
     "title":  "New",
-    "apkMd5":  "1cef14ee99feca55de6dd7b17173f3a0",
+    "apkMd5":  "a6e50ab132530597ea492c97eade1b6e",
     "fileSize":  11414572
 }
